@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mulenglengers Slumber Hang</title>
+<meta property="og:title" content="Mulenglengers Slumber Hang">
+<meta property="og:description" content="You've got mail! Tap to open your invite. Dec 22-23 at Casa Lacuesta.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light}
+html,body{height:100%;margin:0}
+body{background:#FFF5F8;overflow:hidden;font-family:'Nunito',system-ui,sans-serif;color:#5A1F3D}
+#stage{position:fixed;left:50%;top:50%;width:430px;height:900px;transform-origin:center;overflow:hidden;background-color:#FFF5F8;background-image:radial-gradient(#FBE0EA 3px,transparent 3.5px),radial-gradient(#FBE0EA 3px,transparent 3.5px);background-size:36px 36px;background-position:0 0,18px 18px}
+.float{position:absolute;line-height:1;animation:drift ease-in-out infinite}
+.view{position:absolute;inset:0}
+.hidden{display:none !important}
+#closed{display:flex;flex-direction:column;align-items:center;padding:200px 24px 40px;box-sizing:border-box;gap:14px}
+.mail{margin:0;font-size:17px;font-weight:800;color:#B8306A}
+h1{margin:20px 0 0;font-family:'Pacifico',cursive;font-weight:400;font-size:46px;line-height:1.2;color:#E2407A;text-align:center;text-shadow:3px 3px 0 #FFE0EC}
+.env-btn{margin-top:56px;position:relative;width:340px;height:230px;padding:0;border:0;background:transparent;cursor:pointer;animation:bob 3.2s ease-in-out infinite}
+.env-btn:focus-visible{outline:3px solid #E2407A;outline-offset:6px}
+.env-btn:hover .bow{transform:translateX(-50%) scale(1.08) rotate(-4deg)}
+.env-back{position:absolute;inset:0;border-radius:20px;background:#F8A5C2;box-shadow:0 16px 0 -6px rgba(178,48,106,.25)}
+.env-pocket{position:absolute;inset:0;border-radius:20px;background:#FFC4D9;clip-path:polygon(0 100%,0 30%,50% 72%,100% 30%,100% 100%)}
+.env-flap{position:absolute;left:0;top:0;width:100%;height:62%;background:#F27BA6;border-radius:20px 20px 0 0;clip-path:polygon(0 0,100% 0,50% 100%)}
+.ribbon-v{position:absolute;left:50%;top:0;bottom:0;width:18px;margin-left:-9px;background:#FFF7FA}
+.ribbon-h{position:absolute;top:50%;left:0;right:0;height:18px;margin-top:-9px;background:#FFF7FA}
+.bow{position:absolute;left:50%;top:72px;width:110px;transform:translateX(-50%);transition:transform .2s}
+.when{margin:110px 0 0;font-size:17px;font-weight:800;color:#8A2F57;text-align:center;background:#FFE6EF;padding:10px 22px;border-radius:999px;box-shadow:0 4px 0 #F8A5C2}
+.confetti{position:absolute;top:0;opacity:0;line-height:1;animation:fall ease-in forwards}
+.back-env{position:absolute;left:25px;bottom:-40px;width:380px;height:220px;border-radius:20px;background:#F8A5C2}
+.back-flap{position:absolute;left:25px;bottom:120px;width:380px;height:140px;background:#F27BA6;clip-path:polygon(0 100%,100% 100%,50% 0)}
+.card{position:absolute;left:25px;top:84px;width:380px;box-sizing:border-box;padding:40px 26px 22px;border-radius:28px;background:#FFF7FA;border:3px solid #F8C3D7;outline:2px dashed #F7A1C4;outline-offset:-12px;box-shadow:0 22px 0 -10px rgba(178,48,106,.3);animation:rise .9s cubic-bezier(.2,.9,.25,1.15) both;display:flex;flex-direction:column;gap:14px}
+.card-bow{position:absolute;left:50%;top:-42px;width:104px;transform:translateX(-50%) rotate(-3deg)}
+.invited{margin:0;font-size:15px;font-weight:800;color:#B8306A;text-align:center}
+h2{margin:2px 0 0;font-family:'Pacifico',cursive;font-weight:400;font-size:35px;line-height:1.22;color:#E2407A;text-align:center}
+.bring{display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:18px;background:#FFE0EC}
+.bring p{margin:0;font-size:15px;font-weight:800;line-height:1.35}
+.day{display:flex;flex-direction:column;gap:8px}
+.day-head{display:flex;align-items:baseline;justify-content:space-between;border-bottom:2px dotted #F7A1C4;padding-bottom:6px}
+h3{margin:0;font-family:'Fredoka',sans-serif;font-weight:600;font-size:22px;color:#D63A78}
+.wk{font-size:14px;font-weight:800;color:#A0507A}
+.items{display:grid;grid-template-columns:56px minmax(0,1fr);row-gap:6px;font-size:16px;font-weight:700}
+.t{color:#D63A78;font-weight:800;white-space:nowrap}
+.b{color:#F7679A}
+.foot{display:flex;justify-content:center;margin-top:2px}
+.close-btn{min-height:44px;padding:0 20px;border-radius:22px;border:0;background:#E2407A;color:#FFF7FA;font:800 14px 'Nunito',sans-serif;cursor:pointer;box-shadow:0 4px 0 #B8306A;transition:transform .1s,box-shadow .1s}
+.close-btn:hover{background:#D63A78}
+.close-btn:active{transform:translateY(3px);box-shadow:0 1px 0 #B8306A}
+@keyframes rise{0%{transform:translateY(420px) scale(.92);opacity:0}60%{opacity:1}100%{transform:none;opacity:1}}
+@keyframes fall{0%{transform:translateY(-40px) rotate(0);opacity:0}15%{opacity:1}100%{transform:translateY(920px) rotate(300deg);opacity:0}}
+@keyframes drift{0%,100%{transform:translateY(0) scale(1);opacity:.55}50%{transform:translateY(-12px) scale(1.12);opacity:1}}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-8px) rotate(2deg)}}
+@media (prefers-reduced-motion: reduce){*{animation:none !important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="bow" viewBox="0 0 100 74">
+      <path d="M50 32 C32 2,4 6,7 28 C10 48,34 46,50 37Z" fill="#E2407A"/>
+      <path d="M50 32 C68 2,96 6,93 28 C90 48,66 46,50 37Z" fill="#E2407A"/>
+      <path d="M50 30 C38 14,20 14,18 27 C22 22,36 24,48 34Z" fill="#F7679A"/>
+      <path d="M50 30 C62 14,80 14,82 27 C78 22,64 24,52 34Z" fill="#F7679A"/>
+      <path d="M46 38 L30 70 L40 66 L46 74 L52 40Z" fill="#C92F68"/>
+      <path d="M54 38 L70 70 L60 66 L54 74 L48 40Z" fill="#C92F68"/>
+      <rect x="41" y="25" width="18" height="17" rx="7" fill="#F27BA6"/>
+    </symbol>
+  </defs>
+</svg>
+<div id="stage">
+  <div id="sky" aria-hidden="true"></div>
+
+  <div id="closed" class="view">
+    <p class="mail">You've got mail, Mulenglenger!</p>
+    <h1>Tap&nbsp;to open!</h1>
+    <button class="env-btn" id="openBtn" aria-label="Open the invitation">
+      <span class="env-back" aria-hidden="true"></span>
+      <span class="env-pocket" aria-hidden="true"></span>
+      <span class="env-flap" aria-hidden="true"></span>
+      <span class="ribbon-v" aria-hidden="true"></span>
+      <span class="ribbon-h" aria-hidden="true"></span>
+      <svg class="bow" viewBox="0 0 100 74" aria-hidden="true"><use href="#bow"/></svg>
+    </button>
+    <p class="when">December 22-23, 2026<br>Casa Lacuesta</p>
+  </div>
+
+  <div id="opened" class="view hidden">
+    <div id="confetti" aria-hidden="true"></div>
+    <div class="back-env" aria-hidden="true"></div>
+    <div class="back-flap" aria-hidden="true"></div>
+    <div class="card" role="dialog" aria-label="Slumber party invitation">
+      <svg class="card-bow" viewBox="0 0 100 74" aria-hidden="true"><use href="#bow"/></svg>
+      <div>
+        <p class="invited">You're invited to the</p>
+        <h2>Mulenglengers Slumber Hang</h2>
+      </div>
+      <div class="bring">
+        <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="#F7679A" style="flex:none"><path d="M12 21s-7.5-4.6-9.6-9.1C.9 8.6 3 5 6.6 5c2.1 0 3.6 1.2 5.4 3.2C13.8 6.2 15.3 5 17.4 5 21 5 23.1 8.6 21.6 11.9 19.5 16.4 12 21 12 21z"/></svg>
+        <p>Bring food, your blankie, skincare, and jammies!</p>
+      </div>
+      <div class="day">
+        <div class="day-head"><h3>Dec 22</h3><span class="wk">Tuesday</span></div>
+        <div class="items">
+          <span class="t">1 PM</span><span>Arrival</span>
+          <span class="b">♡</span><span>Build our house</span>
+          <span class="b">♡</span><span>Paint our nails</span>
+          <span class="b">♡</span><span>Watch a movie</span>
+        </div>
+      </div>
+      <div class="day">
+        <div class="day-head"><h3>Dec 23</h3><span class="wk">Wednesday</span></div>
+        <div class="items">
+          <span class="b">♡</span><span>Journal</span>
+          <span class="b">♡</span><span>Mulengleng</span>
+        </div>
+      </div>
+      <div class="foot"><button class="close-btn" id="closeBtn">Open again</button></div>
+    </div>
+  </div>
+</div>
+<script>
+{
+  const stage = document.getElementById('stage');
+  const fit = () => {
+    const s = Math.min(window.innerWidth / 430, window.innerHeight / 900);
+    stage.style.transform = 'translate(-50%,-50%) scale(' + s + ')';
+  };
+  window.addEventListener('resize', fit);
+  fit();
+
+  let seed = 11;
+  const rnd = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+  const sky = document.getElementById('sky');
+  const glyphs = ['♥', '✦', '♥', '✧'];
+  const tints = ['#F7A1C4', '#E9B6D6', '#F27BA6', '#D9B8EE'];
+  for (let i = 0; i < 20; i++) {
+    const el = document.createElement('span');
+    const g = i % glyphs.length;
+    el.className = 'float';
+    el.textContent = glyphs[g];
+    el.style.cssText = 'left:' + Math.round(rnd() * 400) + 'px;top:' + Math.round(rnd() * 860) + 'px;font-size:' + Math.round(12 + rnd() * 14) + 'px;color:' + tints[g] + ';animation-duration:' + (3 + rnd() * 3).toFixed(1) + 's;animation-delay:' + (rnd() * 3).toFixed(1) + 's';
+    sky.appendChild(el);
+  }
+
+  const cols = ['#E2407A', '#F7679A', '#F7A1C4', '#FFB3CF', '#C9A0E8'];
+  const conf = document.getElementById('confetti');
+  const burst = () => {
+    conf.innerHTML = '';
+    for (let i = 0; i < 30; i++) {
+      const el = document.createElement('span');
+      el.className = 'confetti';
+      el.textContent = Math.random() > 0.35 ? '♥' : '✦';
+      el.style.cssText = 'left:' + Math.round(Math.random() * 410) + 'px;font-size:' + Math.round(12 + Math.random() * 14) + 'px;color:' + cols[i % cols.length] + ';animation-duration:' + (2.4 + Math.random() * 1.8).toFixed(1) + 's;animation-delay:' + (Math.random() * 0.8).toFixed(2) + 's';
+      conf.appendChild(el);
+    }
+  };
+
+  const closed = document.getElementById('closed');
+  const opened = document.getElementById('opened');
+  document.getElementById('openBtn').addEventListener('click', () => {
+    closed.classList.add('hidden');
+    opened.classList.remove('hidden');
+    burst();
+  });
+  document.getElementById('closeBtn').addEventListener('click', () => {
+    opened.classList.add('hidden');
+    closed.classList.remove('hidden');
+  });
+}
+</script>
+</body>
+</html>
